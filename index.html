@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Corner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #1A1A1A;
+            --secondary-bg: #2C2C2C;
+            --text-color: #E0E0E0;
+            --accent-color: #8A2BE2; /* Purple */
+            --light-grey: #B0B0B0;
+            --dark-purple: #6A1B9A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-bg);
+            padding: 30px 0;
+            border-bottom: 1px solid var(--secondary-bg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-right: 30px;
+            margin-left: -10%;
+        }
+
+        /* .logo img {
+            height: 30px;
+            margin-right: 10px;
+            content: url('...'); 
+        } */
+
+        .logo span {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            
+      
+        }
+
+        .nav-links ul {
+            display: flex;
+            gap: 30px;
+            margin-left: 50%;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links .active {
+            color: var(--accent-color);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-actions .search-icon {
+            font-size: 20px;
+            margin-left: 20%;
+            cursor: pointer;
+            color: var(--light-grey);
+        }
+
+        .user-actions .ticket-btn {
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 5px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            margin-left: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .user-actions .ticket-btn:hover {
+            background-color: var(--dark-purple);
+        }
+
+        .user-actions .menu-icon {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--light-grey);
+            display: none; /* Hide on desktop */
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 600px;
+            background-image: url('./images/image.png'); /* Alt: Kung Fu Panda 4 background */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 5%;
+            margin-bottom: 40px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to right, rgba(26, 26, 26, 0.9) 0%, rgba(26, 26, 26, 0.7) 40%, rgba(26, 26, 26, 0.2) 70%, rgba(26, 26, 26, 0) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            max-width: 600px;
+            
+        }
+
+        .hero-content h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .hero-actions .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .hero-actions .btn-primary {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .hero-actions .btn-primary:hover {
+            background-color: var(--dark-purple);
+            transform: translateY(-2px);
+        }
+
+        .hero-actions .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .hero-actions .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .hero-thumbnails {
+            position: absolute;
+            left: 5%;
+            bottom: 20px;
+            z-index: 3;
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-thumbnail {
+            width: 100px;
+            height: 140px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .hero-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-thumbnail.active {
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .hero-pagination {
+            position: absolute;
+            bottom: 15px;
+            right: 50%;
+            z-index: 3;
+            display: flex;
+            gap: 8px;
+        }
+
+        .hero-pagination .dot {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero-pagination .dot.active {
+            background-color: var(--accent-color);
+        }
+
+        /* Movie Sections */
+        .movie-section {
+            margin-bottom: 50px;
+            padding: 0 20px;
+            
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .section-header .see-all {
+            color: var(--accent-color);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .section-header .see-all:hover {
+            color: var(--dark-purple);
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            justify-content: space-around;
+            margin-left: 0%;
+            gap: 50px;
+        }
+
+        .movie-card {
+            background-color: var(--secondary-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            
+        }
+
+        .movie-card-content {
+            padding: 15px;
+        }
+
+        .movie-card h3 {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-card p {
+            font-size: 0.9em;
+            color: var(--light-grey);
+        }
+
+        .movie-card .action-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .movie-card:hover .action-overlay {
+            opacity: 1;
+        }
+
+        .movie-card1 {
+            background-color: var(--secondary-bg, #1c1c1e);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            width: 255px; /* Optional width to match card proportions */
+            height: 380px;
+        }
+
+        .movie-card1:hover {
+            transform: translateY(-5px);
+        }
+
+        .movie-card1-image {
+            position: relative;
+            width: 100%;
+            height: 300px;
+        }
+
+        .movie-card1-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Overlay appears on hover */
+        .action-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .movie-card1:hover .action-overlay {
+            opacity: 1;
+        }
+
+        .btn {
+            background-color: #5c2d91; /* Purple button */
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        .movie-card1-content {
+            padding: 15px;
+        }
+
+        .movie-card1 h3 {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-card1 p {
+            font-size: 0.9em;
+            color: var(--light-grey, #ccc);
+        }
+
+
+        .action-overlay .btn {
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .action-overlay .btn:hover {
+            background-color: var(--dark-purple);
+        }
+
+        /* Coming Soon Overlays */
+        .movie-card .coming-soon-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+            text-align: center;
+            opacity: 1; /* Always visible for 'Upcoming' */
+            transition: opacity 0.3s ease;
+        }
+
+        .movie-card .coming-soon-overlay .btn {
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            width: calc(100% - 20px); /* Adjust width */
+        }
+
+        .movie-card .coming-soon-overlay .btn:hover {
+            background-color: var(--dark-purple);
+        }
+
+        /* Banner Ad */
+        .banner-ad {
+            margin: 50px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 450px;
+            /* background-image: url('./images/image.png');  */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .banner-ad1 {
+            margin: 50px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 400px;
+            /* background-image: url('./images/image.png');  */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-left:10%;
+        }
+
+        .banner-ad::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+            z-index: 1;
+        }
+
+        .banner-ad-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner-ad p {
+            font-size: 1.5em;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .banner-ad h2 {
+            font-size: 2.5em;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-bg);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+            font-size: 0.9em;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap:50px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col a {
+            color: var(--light-grey);
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-col p {
+            color: var(--light-grey);
+            margin-bottom: 10px;
+        }
+
+        .footer-logo {
+            margin-bottom: 15px;
+        }
+
+        .footer-logo img {
+            height: px;
+            width: 250px;
+            content: url('./images/CINEMACORNER.jpg'); /* Alt: Cinema Corner Logo White */
+        }
+
+        .social-icons a {
+            color: var(--light-grey);
+            font-size: 1.2em;
+            margin-right: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+        .copy-right {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--light-grey);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links ul {
+                gap: 20px;
+            }
+
+            .hero {
+                height: 400px;
+                padding-left: 3%;
+            }
+
+            .hero-content h1 {
+                font-size: 3em;
+            }
+
+            .hero-thumbnails {
+                left: 3%;
+                gap: 10px;
+            }
+
+            .hero-thumbnail {
+                width: 80px;
+                height: 110px;
+            }
+
+            .movie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 20px;
+            }
+
+            .movie-card img {
+                height: 270px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .user-actions .menu-icon {
+                display: block;
+            }
+
+            .hero {
+                height: 350px;
+                justify-content: center;
+                text-align: center;
+                padding-left: 0;
+            }
+
+            .hero::before {
+                background: linear-gradient(to top, rgba(26, 26, 26, 0.9) 0%, rgba(26, 26, 26, 0.7) 40%, rgba(26, 26, 26, 0.2) 70%, rgba(26, 26, 26, 0) 100%);
+            }
+
+            .hero-content {
+                max-width: 90%;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-thumbnails, .hero-pagination {
+                display: none; /* Hide for smaller screens */
+            }
+
+            .movie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .movie-card img {
+                height: 220px;
+            }
+
+            .section-header h2 {
+                font-size: 1.5em;
+            }
+
+            .banner-ad p {
+                font-size: 1.2em;
+            }
+
+            .banner-ad h2 {
+                font-size: 2em;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-col {
+                margin-bottom: 20px;
+            }
+
+            .social-icons {
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo span {
+                font-size: 20px;
+            }
+
+            .user-actions .ticket-btn {
+                padding: 6px 12px;
+                font-size: 0.9em;
+            }
+
+            .hero-content h1 {
+                font-size: 2em;
+            }
+
+            .hero-actions .btn {
+                padding: 10px 20px;
+                font-size: 1em;
+            }
+
+            .movie-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .movie-card img {
+                height: 200px;
+            }
+
+            .banner-ad {
+                height: 200px;
+            }
+
+            .banner-ad p {
+                font-size: 1em;
+            }
+
+            .banner-ad h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <!-- <img src="..." alt="Cinema Corner Logo"> -->
+                    <i><span style="color: white;margin-right: 1px;">CINEMA</span> <span>CORNER</span></i>
+                </div>
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="#" class="active">Home</a></li>
+                        <li><a href="#Movies">Movies</a></li>
+                        <li><a href="#">Subscription</a></li>
+                        <li><a href="#Contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="user-actions">
+                    <i class="fas fa-search search-icon"></i>
+                    <a href="#" class="ticket-btn">Tickets</a>
+                    <i class="fas fa-bars menu-icon"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" style="background-image: url('./images/image.png');">
+            <div class="hero-content">
+                <h1>Kung Fu Panda 4</h1>
+                <div class="hero-actions">
+                    <a href="#" class="btn btn-primary"><i class="fas fa-play"></i> Watch Trailer</a>
+                    <a href="#" class="btn btn-secondary"><i class="fas fa-ticket-alt"></i> Book Ticket</a>
+                </div>
+            </div>
+            <div class="hero-thumbnails">
+                <div class="hero-thumbnail">
+                    <img src="./images/Rectangle481.png" alt="KALKI Thumbnail">
+                    <span>KALKI</span>
+                </div>
+                <div class="hero-thumbnail active">
+                    <img src="images/Rectangle_482.png  " alt="Kung Fu Panda 4 Thumbnail">
+                    <span>KUNG FU PANDA 4</span>
+                </div>
+                <div class="hero-thumbnail">
+                    <img src="./images/Rectangle483.png" alt="Raya Thumbnail">
+                    <span>RAYA</span>
+                </div>
+            </div>
+            <div class="hero-pagination">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </section>
+
+        <section class="movie-section container" id="Movies">
+            <div class="section-header">
+                <h2>Recommended Movies</h2>
+                <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="movie-grid">
+                <div class="movie-card">
+                    <img src="./images/Rectangle_459.png" alt="Avatar: The Way of Water Poster">
+                    <div class="movie-card-content">
+                        <h3>Avatar: The Way of Water</h3>
+                        <p>Action/Sci-Fi</p>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="./images/Rectangle_438.png" alt="Alien Poster">
+                    <div class="movie-card-content">
+                        <h3>Alien</h3>
+                        <p>Horror/Sci-Fi</p>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="./images/Rectangle_439.png" alt="The Bad Guys 2 Poster">
+                    <div class="movie-card-content">
+                        <h3>The Bad Guys 2</h3>
+                        <p>Animation/Comedy</p>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="./images/Rectangle_440.png" alt="Venom: Let There Be Carnage Poster">
+                    <div class="movie-card-content">
+                        <h3>Venom: Let There Be Carnage</h3>
+                        <p>Action/Sci-Fi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="movie-section container">
+            <div class="section-header">
+                <h2>Now Showing</h2>
+                <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="movie-grid">
+                <div class="movie-card">
+                    <img src="./images/Rectangle_441.png" alt="The Creator Poster">
+                    <div class="movie-card-content">
+                        <h3>The Creator</h3>
+                        <p>Sci-Fi</p>
+                    </div>
+                    <div class="action-overlay">
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="./images/Rectangle_443.png" alt="Kurup Poster">
+                    <div class="movie-card-content">
+                        <h3>Kurup</h3>
+                        <p>Thriller</p>
+                    </div>
+                    <div class="action-overlay">
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="./images/Rectangle_445.png" alt="Iceman Poster">
+                    <div class="movie-card-content">
+                        <h3>Iceman</h3>
+                        <p>Thriller</p>
+                    </div>
+                    <div class="action-overlay">
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="./images/Rectangle_447.png" alt="Dragon 2 Poster">
+                    <div class="movie-card-content">
+                        <h3>Dragon 2</h3>
+                        <p>Fantasy/Action</p>
+                    </div>
+                    <div class="action-overlay">
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="movie-section container">
+            <div class="section-header">
+                <h2>Upcoming Movies</h2>
+                <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="movie-grid">
+              <div class="movie-card1">
+                    <div class="movie-card1-image">
+                        <img src="./images/bbe0cd66247ee8ba36ddcf3c9ae5e74f (1).jpg" alt="Luca Poster">
+                        <div class="action-overlay">
+                            <a href="#" class="btn">Watch Trailer</a>
+                        </div>
+                    </div>
+                    <div class="movie-card1-content">
+                        <h3>Luca</h3>
+                        <p>Adventure</p>
+                    </div>
+                </div>
+
+                <div class="movie-card1">
+                    <div class="movie-card1-image">
+                        <img src="./images/bf85bf1bd467bac2bc9c63350ee0b802.jpg" alt="john Wick poster">
+                        <div class="action-overlay">
+                            <a href="#" class="btn">Watch Trailer</a>
+                        </div>
+                    </div>
+                    <div class="movie-card1-content">
+                        <h3>John Wick</h3>
+                        <p>Action/Crime</p>
+                    </div>
+                </div>
+
+                 <div class="movie-card1">
+                    <div class="movie-card1-image">
+                        <img src="./images/90345739a78c47f592cc2f0ed035f985.jpg" alt="Split Poster">
+                        <div class="action-overlay">
+                            <a href="#" class="btn">Watch Trailer</a>
+                        </div>
+                    </div>
+                    <div class="movie-card1-content">
+                        <h3>Split</h3>
+                        <p>Horror/Thriller</p>
+                    </div>
+                </div>
+
+                 <div class="movie-card1">
+                    <div class="movie-card1-image">
+                        <img src="./images/8ef45cda8222e25aaf8b993f024a901d.jpg" alt="High Life Poster">
+                        <div class="action-overlay">
+                            <a href="#" class="btn">Watch Trailer</a>
+                        </div>
+                    </div>
+                    <div class="movie-card1-content">
+                        <h3>High Life</h3>
+                        <p>Drama</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="banner-ad1 container" style="background-image: url('./images/Rectangle_468.png');">
+            <div class="banner-ad-content">   
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container" id="Contact">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                            <img src="./images/CINEMACORNER.jpg" alt="Cinema Corner white logos">
+                        </div>
+                    <p>It's your gateway to blockbuster movies on the big screen</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Centre</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">FAQS</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Email Address</h4>
+                    <p>vvyshakhp@gmail.com</p>
+                </div>
+            </div>
+            <div class="copy-right">
+                &copy; 2025 Cinema Corner. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hero = document.querySelector('.hero');
+            const heroThumbnails = document.querySelectorAll('.hero-thumbnail');
+            const heroDots = document.querySelectorAll('.hero-pagination .dot');
+
+            const heroSlides = [
+                {
+                    title: 'KalKi',
+                    trailer: '#',
+                    ticket: '#',
+                    bg: './images/Group_207.png', // Alt: Kung Fu Panda 4 movie poster background with Po and Zhen
+                    thumbnail: ' ./images/Rectangle481.png', // Alt: Kung Fu Panda 4 Thumbnail
+                    genre: 'Animation/Comedy'
+                },
+                {
+                    title: 'Kung Fu Panda 4',
+                    trailer: '#',
+                    ticket: '#',
+                    bg: './images/image.png', // Alt: Dune Part Two movie poster background
+                    thumbnail: './images/Rectangle_482.png', // Alt: Dune Part Two Thumbnail
+                    genre: 'Sci-Fi/Adventure'
+                },
+                {
+                    title: 'The Raya',
+                    trailer: '#',
+                    ticket: '#',
+                    bg: './images/Group_208.png', // Alt: The Creator movie poster background
+                    thumbnail: './images/Rectangle483.png', // Alt: The Creator Thumbnail
+                    genre: 'Sci-Fi/Action'
+                }
+            ];
+
+            let currentSlide = 0;
+
+            function updateHero(index) {
+                const slide = heroSlides[index];
+                hero.style.backgroundImage = `url('${slide.bg}')`;
+                hero.querySelector('h1').textContent = slide.title;
+
+                heroThumbnails.forEach((thumb, i) => {
+                    thumb.classList.remove('active');
+                    thumb.querySelector('img').src = heroSlides[i].thumbnail;
+                    thumb.querySelector('span').textContent = heroSlides[i].title.toUpperCase();
+                });
+                heroThumbnails[index].classList.add('active');
+
+                heroDots.forEach((dot, i) => {
+                    dot.classList.remove('active');
+                });
+                heroDots[index].classList.add('active');
+            }
+
+            heroThumbnails.forEach((thumb, index) => {
+                thumb.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateHero(currentSlide);
+                });
+            });
+
+            heroDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateHero(currentSlide);
+                });
+            });
+
+            // Initial load
+            updateHero(currentSlide);
+
+            // Automatic slide change (optional)
+            // setInterval(() => {
+            //     currentSlide = (currentSlide + 1) % heroSlides.length;
+            //     updateHero(currentSlide);
+            // }, 5000); // Change every 5 seconds
+        });
+    </script>
+</body>
+</html>
